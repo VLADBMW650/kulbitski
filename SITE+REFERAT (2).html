@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технологии обработки документов и информации — Сайт 1 (Кульбицкий В.А., ДКМ-261)</title>
+    <style>
+        :root {
+            --bg-body: #140810;
+            --bg-surface: #210e1b;
+            --bg-surface-hover: #2d1425;
+            --bg-header: rgba(20, 8, 16, 0.92);
+            --border-color: rgba(244, 114, 182, 0.22);
+            --border-strong: rgba(244, 114, 182, 0.55);
+            --text-primary: #fdf2f8;
+            --text-secondary: #f5d0e6;
+            --accent-pink: #f472b6;
+            --accent-rose: #fb7185;
+            --accent-fuchsia: #e879f9;
+            --accent-coral: #fda4af;
+            --btn-primary-bg: #db2777;
+            --btn-primary-hover: #ec4899;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a {
+            color: var(--accent-pink);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        a:hover {
+            color: #fbcfe8;
+            text-decoration: underline;
+        }
+        /* Top Ribbon */
+        .top-bar {
+            background: #0d050a;
+            border-bottom: 1px solid #3b172e;
+            padding: 0.45rem 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        /* Main Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #3b172e;
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 66px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ec4899, #c026d3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+        }
+        .brand-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            display: block;
+            line-height: 1.2;
+        }
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--accent-pink);
+            display: block;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #fce7f3;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            background: rgba(244, 114, 182, 0.14);
+            color: #fff;
+        }
+        .nav-btn.active {
+            background: rgba(244, 114, 182, 0.2);
+            border-color: rgba(244, 114, 182, 0.5);
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+        .mobile-select {
+            display: none;
+            background: #2d1425;
+            color: #fdf2f8;
+            border: 1px solid #501d3e;
+            border-radius: 8px;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 980px) {
+            .nav-menu { display: none; }
+            .mobile-select { display: block; }
+        }
+        /* Page Views */
+        main {
+            flex-grow: 1;
+            padding: 2.25rem 0 3.5rem;
+        }
+        .page-view {
+            display: none;
+            animation: fadeIn 0.28s ease-out;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Cards & Layout */
+        .hero-box {
+            background: radial-gradient(circle at top right, rgba(244, 114, 182, 0.18), transparent 58%), var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 2.25rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 12px 32px -12px rgba(219, 39, 119, 0.25);
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.28rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 999px;
+            background: rgba(244, 114, 182, 0.14);
+            color: var(--accent-pink);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+            margin-bottom: 0.9rem;
+        }
+        .tag-rose { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.35); }
+        .tag-fuchsia { background: rgba(232, 121, 249, 0.15); color: var(--accent-fuchsia); border-color: rgba(232, 121, 249, 0.35); }
+        .tag-coral { background: rgba(253, 164, 175, 0.15); color: var(--accent-coral); border-color: rgba(253, 164, 175, 0.35); }
+        h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.22;
+            margin-bottom: 0.75rem;
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: #fbcfe8;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+        }
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-pill {
+            background: rgba(45, 20, 37, 0.85);
+            border: 1px solid #501d3e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: var(--btn-primary-bg);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
+        }
+        .btn-primary:hover { background: var(--btn-primary-hover); text-decoration: none; color: #fff; }
+        .btn-secondary {
+            background: #2d1425;
+            color: #fce7f3;
+            border: 1px solid #501d3e;
+        }
+        .btn-secondary:hover { background: #3f1c34; text-decoration: none; color: #fff; }
+
+        .section-title {
+            margin-bottom: 1.25rem;
+        }
+        .section-title h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-top: 0.25rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 960px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .grid-2, .grid-4 { grid-template-columns: 1fr; }
+            h1 { font-size: 1.7rem; }
+        }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            background: var(--bg-surface-hover);
+            box-shadow: 0 10px 24px -10px rgba(244, 114, 182, 0.25);
+        }
+        .card-clickable {
+            cursor: pointer;
+        }
+        .card-num {
+            font-family: monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            margin-bottom: 0.4rem;
+        }
+        .card h3 {
+            font-size: 1.12rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        .card ul {
+            margin-left: 1.15rem;
+            margin-bottom: 1rem;
+            color: #fce7f3;
+            font-size: 0.88rem;
+        }
+        .card ul li {
+            margin-bottom: 0.45rem;
+        }
+        .card-footer-link {
+            color: var(--accent-pink);
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .table-box {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.95rem 1.15rem;
+            border-bottom: 1px solid #3b172e;
+        }
+        th {
+            background: #2d1425;
+            color: #fff;
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        code {
+            background: rgba(244, 114, 182, 0.16);
+            color: #f9a8d4;
+            padding: 0.12rem 0.38rem;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .section-links-box {
+            background: rgba(33, 14, 27, 0.95);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--accent-pink);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-links-box h3 {
+            font-size: 1.08rem;
+            color: #fff;
+            margin-bottom: 0.85rem;
+        }
+        .section-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .section-links-list li::before {
+            content: "🔗 ";
+        }
+        .source-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.35rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .source-info {
+            flex: 1;
+            min-width: 260px;
+        }
+        .source-meta {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .source-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+        .source-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+        .breadcrumb button {
+            background: none;
+            border: none;
+            color: var(--accent-pink);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .breadcrumb button:hover { text-decoration: underline; }
+        footer {
+            border-top: 1px solid #3b172e;
+            background: #0d050a;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        footer strong { color: #fdf2f8; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>Базовые средства создания электронных документов</span>
+            <span>Учебный сайт • гр. <strong>ДКМ-261</strong> • <strong>Кульбицкий В.А.</strong></span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="brand" onclick="navigate('home')">
+                <div class="brand-badge">ДОК</div>
+                <div>
+                    <span class="brand-title">Технологии обработки документов</span>
+                    <span class="brand-sub">Сайт-портфолио • ДКМ-261</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu" aria-label="Главное меню">
+                <button class="nav-btn active" id="nav-home" onclick="navigate('home')">Главная</button>
+                <button class="nav-btn" id="nav-sec1" onclick="navigate('sec1')">01. Текстовые</button>
+                <button class="nav-btn" id="nav-sec2" onclick="navigate('sec2')">02. Таблицы и БД</button>
+                <button class="nav-btn" id="nav-sec3" onclick="navigate('sec3')">03. OCR</button>
+                <button class="nav-btn" id="nav-sec4" onclick="navigate('sec4')">04. СЭД и PDF</button>
+                <button class="nav-btn" id="nav-referat" onclick="navigate('referat')">Реферат (Хаффман)</button>
+                <button class="nav-btn" id="nav-sources" onclick="navigate('sources')">Список источников</button>
+            </nav>
+
+            <select class="mobile-select" id="mobile-nav" onchange="navigate(this.value)" aria-label="Выбор страницы">
+                <option value="home">Главная</option>
+                <option value="sec1">01. Текстовые редакторы и процессоры</option>
+                <option value="sec2">02. Табличные процессоры и БД</option>
+                <option value="sec3">03. Системы OCR и сканирования</option>
+                <option value="sec4">04. Системы СЭД и верстки</option>
+                <option value="referat">Краткое содержание реферата</option>
+                <option value="sources">Список использованных источников</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ==================== СТРАНИЦА: ГЛАВНАЯ ==================== -->
+        <section id="view-home" class="page-view active">
+            <div class="hero-box">
+                <span class="tag">Творческое задание «Сайт-портфолио»</span>
+                <h1>Технологии обработки документов и информации</h1>
+                <p class="subtitle">«От печатного листа к цифровому будущему: технологии и стандарты электронного документа»</p>
+
+                <div class="meta-pills">
+                    <div class="meta-pill">Учебный сайт студента</div>
+                    <div class="meta-pill">Группа: <strong>ДКМ-261</strong></div>
+                    <div class="meta-pill">Автор: <strong>Кульбицкий В.А.</strong></div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn btn-primary" onclick="navigate('referat')">Смотреть выжимку реферата →</button>
+                    <button class="btn btn-secondary" onclick="navigate('sources')">Список источников (7)</button>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Средства создания электронного документа</h2>
+                <p>Электронный документ — это зафиксированная на материальном носителе информация с реквизитами, позволяющими её идентифицировать. Все разделы портфолио ниже являются активными страницами.</p>
+            </div>
+
+            <!-- 4 карточки направлений -->
+            <div class="grid-4">
+                <div class="card card-clickable" onclick="navigate('sec1')">
+                    <div>
+                        <div class="card-num">01 • Направление 01</div>
+                        <h3>Текстовые редакторы и процессоры</h3>
+                        <p>Средства набора, форматирования, шаблонирования и подготовки электронных документов (Word, МойОфис, LibreOffice Writer).</p>
+                    </div>
+                    <span class="card-footer-link">Открыть Раздел 01 →</span>
+                </div>
+
+                <div class="card card-clickable" onclick="navigate('sec2')">
+                    <div>
+                        <div class="card-num">02 • Направление 02</div>
+                        <h3>Табличные процессоры и базы данных</h3>
+                        <p>Обработка числовых массивов, формульный аппарат, реляционные базы данных (Excel, МойОфис Таблица, Access, PostgreSQL).</p>
+                    </div>
+                    <span class="card-footer-link">Открыть Раздел 02 →</span>
+                </div>
+
+                <div class="card card-clickable" onclick="navigate('sec3')">
+                    <div>
+                        <div class="card-num">03 • Направление 03</div>
+                        <h3>Системы OCR и сканирования</h3>
+                        <p>Оптическое распознавание символов, векторизация и экспорт сканов в архивный формат PDF/A (ABBYY FineReader, Tesseract OCR).</p>
+                    </div>
+                    <span class="card-footer-link">Открыть Раздел 03 →</span>
+                </div>
+
+                <div class="card card-clickable" onclick="navigate('sec4')">
+                    <div>
+                        <div class="card-num">04 • Направление 04</div>
+                        <h3>Системы СЭД и верстки</h3>
+                        <p>Маршрутизация, согласование, электронная подпись (УКЭП по 63-ФЗ) и архивное хранение (Directum, Диадок, PDF).</p>
+                    </div>
+                    <span class="card-footer-link">Открыть Раздел 04 →</span>
+                </div>
+            </div>
+
+            <!-- Карточки Реферата и Литературы -->
+            <div class="grid-2">
+                <div class="card card-clickable" onclick="navigate('referat')">
+                    <div>
+                        <span class="tag tag-rose">Реферат</span>
+                        <h3>Краткое содержание реферата</h3>
+                        <p>Метод Хаффмана, восходящее построение дерева, оценка оптимальности O(n log n), практические расчеты эффективности и автор.</p>
+                    </div>
+                    <span class="card-footer-link">Смотреть выжимку →</span>
+                </div>
+
+                <div class="card card-clickable" onclick="navigate('sources')">
+                    <div>
+                        <span class="tag tag-fuchsia">Литература</span>
+                        <h3>Список использованных источников</h3>
+                        <p>7 первоисточников: научные статьи MDPI Entropy, IET Image Processing, материалы Кембриджского университета, DeepSeek и переводчик.</p>
+                    </div>
+                    <span class="card-footer-link">Смотреть источники →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 01: ТЕКСТОВЫЕ ПРОЦЕССОРЫ ==================== -->
+        <section id="view-sec1" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Раздел 01</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag">Направление 01 • Раздел 01</span>
+                <h1>Текстовые редакторы и процессоры</h1>
+                <p class="subtitle">Инструменты создания, структурирования, рецензирования и стилевого оформления текстовых электронных документов.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <h3>Ключевые функции текстовых процессоров</h3>
+                        <ul>
+                            <li><strong>Стилевое форматирование:</strong> автоматическая генерация оглавления, списков иллюстраций и перекрестных ссылок.</li>
+                            <li><strong>Шаблонизация и поля:</strong> создание унифицированных бланков (<a href="https://protect.gost.ru/document.aspx?control=7&id=219684" target="_blank" rel="noopener noreferrer">ГОСТ Р 7.0.97-2016 ↗</a>) с автозаполнением реквизитов.</li>
+                            <li><strong>Совместное рецензирование:</strong> режим исправлений (Track Changes), комментирование и сравнение версий документа.</li>
+                            <li><strong>Открытые стандарты:</strong> поддержка форматов <a href="https://www.iso.org/standard/71691.html" target="_blank" rel="noopener noreferrer">DOCX (ISO/IEC 29500) ↗</a> и <a href="https://www.oasis-open.org/standards#opendocumentv1.3" target="_blank" rel="noopener noreferrer">ODT (OpenDocument) ↗</a>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Обзор программных решений</h3>
+                        <ul>
+                            <li><strong><a href="https://www.microsoft.com/ru-ru/microsoft-365/word" target="_blank" rel="noopener noreferrer">Microsoft Word ↗</a>:</strong> отраслевой стандарт с развитым аппаратом макросов VBA, библиографических ссылок и рецензирования.</li>
+                            <li><strong><a href="https://myoffice.ru/products/text/" target="_blank" rel="noopener noreferrer">МойОфис Текст ↗</a>:</strong> отечественный кроссплатформенный редактор для работы с документами в корпоративной и государственной среде.</li>
+                            <li><strong><a href="https://www.libreoffice.org/discover/writer/" target="_blank" rel="noopener noreferrer">LibreOffice Writer ↗</a>:</strong> свободный текстовый процессор с нативной поддержкой формата ODF и прямым экспортом в гибридный PDF.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Программный продукт</th>
+                            <th>Основной формат</th>
+                            <th>Лицензия и платформа</th>
+                            <th>Официальный ресурс</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Microsoft Word</strong></td>
+                            <td>.docx / .dotx</td>
+                            <td>Проприетарная (Windows, macOS, Web)</td>
+                            <td><a href="https://www.microsoft.com/ru-ru/microsoft-365/word" target="_blank" rel="noopener noreferrer">microsoft.com/word ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>МойОфис Текст</strong></td>
+                            <td>.xodt / .docx / .odt</td>
+                            <td>Коммерческая / Образовательная</td>
+                            <td><a href="https://myoffice.ru/products/text/" target="_blank" rel="noopener noreferrer">myoffice.ru/products/text ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LibreOffice Writer</strong></td>
+                            <td>.odt / .ott</td>
+                            <td>Свободная MPL 2.0 (Linux, Windows, macOS)</td>
+                            <td><a href="https://www.libreoffice.org/discover/writer/" target="_blank" rel="noopener noreferrer">libreoffice.org/writer ↗</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-links-box">
+                <h3>Источники и справочные материалы по разделу 01:</h3>
+                <ul class="section-links-list">
+                    <li><strong>Microsoft Learn (Документация Word):</strong> Справочник по работе со стилями, полями и рецензированием — <a href="https://support.microsoft.com/ru-ru/word" target="_blank" rel="noopener noreferrer">support.microsoft.com/ru-ru/word ↗</a></li>
+                    <li><strong>База знаний МойОфис:</strong> Руководство пользователя «МойОфис Текст» — <a href="https://support.myoffice.ru/" target="_blank" rel="noopener noreferrer">support.myoffice.ru ↗</a></li>
+                    <li><strong>Документация LibreOffice:</strong> Руководство по LibreOffice Writer и формату OpenDocument — <a href="https://documentation.libreoffice.org/ru/documentation/" target="_blank" rel="noopener noreferrer">documentation.libreoffice.org ↗</a></li>
+                    <li><strong>Стандарт ISO/IEC 26300:</strong> Open Document Format for Office Applications (OpenDocument) — <a href="https://www.iso.org/standard/66363.html" target="_blank" rel="noopener noreferrer">iso.org/standard/66363.html ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="navigate('home')">← На Главную</button>
+                <button class="btn btn-primary" onclick="navigate('sec2')">Далее: Раздел 02 (Таблицы и БД) →</button>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 02: ТАБЛИЧНЫЕ ПРОЦЕССОРЫ И БД ==================== -->
+        <section id="view-sec2" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Раздел 02</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag tag-rose">Направление 02 • Раздел 02</span>
+                <h1>Табличные процессоры и базы данных</h1>
+                <p class="subtitle">Технологии структурированного хранения, вычислений, аналитики и реляционной обработки больших объемов информации.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <h3>Табличные процессоры (<a href="https://www.microsoft.com/ru-ru/microsoft-365/excel" target="_blank" rel="noopener noreferrer">Excel ↗</a>, <a href="https://myoffice.ru/products/spreadsheet/" target="_blank" rel="noopener noreferrer">МойОфис Таблица ↗</a>)</h3>
+                        <ul>
+                            <li><strong>Формульный аппарат и функции:</strong> логические, финансовые, статистические функции и функции поиска (ВПР / XLOOKUP).</li>
+                            <li><strong>Сводные таблицы (Pivot Tables):</strong> многомерная агрегация и экспресс-анализ больших массивов записей.</li>
+                            <li><strong>ETL и <a href="https://learn.microsoft.com/ru-ru/power-query/" target="_blank" rel="noopener noreferrer">Power Query ↗</a>:</strong> автоматизированный импорт, очистка и преобразование данных из внешних источников (CSV, XML, JSON).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Системы управления базами данных (<a href="https://www.microsoft.com/ru-ru/microsoft-365/access" target="_blank" rel="noopener noreferrer">Access ↗</a>, <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">PostgreSQL ↗</a>)</h3>
+                        <ul>
+                            <li><strong>Реляционная модель:</strong> нормализация таблиц (1НФ–3НФ), первичные и внешние ключи для исключения дублирования.</li>
+                            <li><strong>Язык запросов SQL:</strong> декларативная выборка, фильтрация, группировка и транзакционная целостность (ACID).</li>
+                            <li><strong>Формы и отчеты:</strong> пользовательский интерфейс ввода данных и автоматическая генерация регламентных отчетов.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Критерий сравнения</th>
+                            <th>Табличные процессоры (Excel / Calc)</th>
+                            <th>Реляционные СУБД (Access / PostgreSQL)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Структура данных</strong></td>
+                            <td>Двумерные листы с ячейками и формулами</td>
+                            <td>Связанные таблицы со строгой типизацией полей</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Объем записей</strong></td>
+                            <td>До 1 048 576 строк на лист</td>
+                            <td>Миллионы и миллиарды записей с индексацией</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Многопользовательский режим</strong></td>
+                            <td>Ограниченное совместное редактирование</td>
+                            <td>Высокая конкурентность, разграничение прав и транзакции</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-links-box">
+                <h3>Источники и справочные материалы по разделу 02:</h3>
+                <ul class="section-links-list">
+                    <li><strong>Справочник функций Microsoft Excel:</strong> Каталог формул, сводных таблиц и инструментов анализа — <a href="https://support.microsoft.com/ru-ru/excel" target="_blank" rel="noopener noreferrer">support.microsoft.com/ru-ru/excel ↗</a></li>
+                    <li><strong>Документация PostgreSQL:</strong> Официальное руководство по реляционной модели и языку SQL — <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">postgresql.org/docs ↗</a></li>
+                    <li><strong>Microsoft Learn (Access):</strong> Проектирование реляционных баз данных и нормализация — <a href="https://learn.microsoft.com/ru-ru/office/troubleshoot/access/database-normalization-description" target="_blank" rel="noopener noreferrer">learn.microsoft.com/access/normalization ↗</a></li>
+                    <li><strong>МойОфис Таблица:</strong> Возможности табличного редактора и совместимость формул — <a href="https://myoffice.ru/products/spreadsheet/" target="_blank" rel="noopener noreferrer">myoffice.ru/products/spreadsheet ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="navigate('sec1')">← Назад: Раздел 01</button>
+                <button class="btn btn-primary" onclick="navigate('sec3')">Далее: Раздел 03 (Системы OCR) →</button>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 03: СИСТЕМЫ OCR И СКАНИРОВАНИЯ ==================== -->
+        <section id="view-sec3" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Раздел 03</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag tag-fuchsia">Направление 03 • Раздел 03</span>
+                <h1>Программы оптического распознавания текста (OCR) и сканирования</h1>
+                <p class="subtitle">Перевод бумажных носителей и растровых изображений в редактируемые и индексируемые электронные документы.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <h3>Этапы конвейера OCR-обработки</h3>
+                        <ul>
+                            <li><strong>Предобработка изображения:</strong> бинаризация, устранение перекоса (Deskew), подавление шума и выравнивание освещенности.</li>
+                            <li><strong>Анализ макета (Layout Analysis):</strong> сегментация страницы на текстовые блоки, таблицы, колонки, колонтитулы и иллюстрации.</li>
+                            <li><strong>Распознавание символов (ICR/OCR):</strong> классификация графем с помощью сверточных и рекуррентных нейросетей (CRNN).</li>
+                            <li><strong>Постобработка по словарям:</strong> морфологическая проверка гипотез распознавания и сохранение структуры документа.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Инструменты и стандарты оцифровки</h3>
+                        <ul>
+                            <li><strong><a href="https://pdf.abbyy.com/" target="_blank" rel="noopener noreferrer">ABBYY FineReader PDF ↗</a>:</strong> промышленная система распознавания с сохранением сложного табличного и многоколоночного форматирования.</li>
+                            <li><strong><a href="https://github.com/tesseract-ocr/tesseract" target="_blank" rel="noopener noreferrer">Tesseract OCR ↗</a>:</strong> открытый движок распознавания на базе LSTM-сетей с поддержкой более 100 языков.</li>
+                            <li><strong>Стандарт <a href="https://www.iso.org/standard/75839.html" target="_blank" rel="noopener noreferrer">PDF/A (ISO 19005) ↗</a>:</strong> формат долговременного архивного хранения со встроенными шрифтами и текстовым слоем поиска.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-links-box">
+                <h3>Источники и справочные материалы по разделу 03:</h3>
+                <ul class="section-links-list">
+                    <li><strong>Tesseract OCR Documentation:</strong> Архитектура нейросетевого распознавания LSTM и обучение моделей — <a href="https://tesseract-ocr.github.io/" target="_blank" rel="noopener noreferrer">tesseract-ocr.github.io ↗</a></li>
+                    <li><strong>ABBYY FineReader PDF:</strong> Технологии оптического распознавания и конвертации документов — <a href="https://pdf.abbyy.com/" target="_blank" rel="noopener noreferrer">pdf.abbyy.com ↗</a></li>
+                    <li><strong>PDF Association (PDF/A):</strong> Спецификация стандарта долговременного архивного хранения ISO 19005 — <a href="https://pdfa.org/resource/iso-19005-pdfa/" target="_blank" rel="noopener noreferrer">pdfa.org/resource/iso-19005-pdfa ↗</a></li>
+                    <li><strong>OpenCV Image Processing:</strong> Методы предобработки сканов (бинаризация, коррекция перспективы) — <a href="https://docs.opencv.org/" target="_blank" rel="noopener noreferrer">docs.opencv.org ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="navigate('sec2')">← Назад: Раздел 02</button>
+                <button class="btn btn-primary" onclick="navigate('sec4')">Далее: Раздел 04 (Системы СЭД) →</button>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 04: СИСТЕМЫ СЭД И ВЕРСТКИ ==================== -->
+        <section id="view-sec4" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Раздел 04</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag tag-coral">Направление 04 • Раздел 04</span>
+                <h1>Системы электронного документооборота и верстки (СЭД, PDF)</h1>
+                <p class="subtitle">Автоматизация жизненного цикла документа: от создания и юридически значимого подписания до архивного хранения.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <h3>Функционал современных СЭД</h3>
+                        <ul>
+                            <li><strong>Маршрутизация и согласование:</strong> параллельные и последовательные маршруты движения договоров, приказов и служебных записок.</li>
+                            <li><strong>Контроль исполнительской дисциплины:</strong> автоматические уведомления о сроках исполнения поручений и журнал аудита действий.</li>
+                            <li><strong>Юридическая значимость:</strong> применение усиленной квалифицированной электронной подписи (УКЭП по <a href="https://www.consultant.ru/document/cons_doc_LAW_112701/" target="_blank" rel="noopener noreferrer">63-ФЗ ↗</a>) и машиночитаемых доверенностей (МЧД).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Стандарты верстки и электронного обмена</h3>
+                        <ul>
+                            <li><strong>Формат <a href="https://www.iso.org/standard/75839.html" target="_blank" rel="noopener noreferrer">PDF (ISO 32000) ↗</a>:</strong> независимость отображения документа от операционной системы, устройства и установленных шрифтов.</li>
+                            <li><strong>XML-форматы первичных документов:</strong> структурированный обмен счетами-фактурами и накладными через операторов ЭДО (<a href="https://www.diadoc.ru/" target="_blank" rel="noopener noreferrer">Контур.Диадок ↗</a>, <a href="https://sbis.ru/edo" target="_blank" rel="noopener noreferrer">СБИС ЭДО ↗</a>).</li>
+                            <li><strong>Системы СЭД:</strong> <a href="https://www.directum.ru/" target="_blank" rel="noopener noreferrer">Directum RX ↗</a>, <a href="https://www.docsvision.com/" target="_blank" rel="noopener noreferrer">Docsvision ↗</a>, <a href="https://v8.1c.ru/doc8/" target="_blank" rel="noopener noreferrer">1С:Документооборот ↗</a>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-links-box">
+                <h3>Источники и справочные материалы по разделу 04:</h3>
+                <ul class="section-links-list">
+                    <li><strong>Федеральный закон № 63-ФЗ «Об электронной подписи»:</strong> Правовое регулирование видов ЭП и МЧД — <a href="https://www.consultant.ru/document/cons_doc_LAW_112701/" target="_blank" rel="noopener noreferrer">consultant.ru/document/cons_doc_LAW_112701 ↗</a></li>
+                    <li><strong>Стандарт ISO 32000-2:</strong> Спецификация формата Portable Document Format (PDF 2.0) — <a href="https://www.iso.org/standard/75839.html" target="_blank" rel="noopener noreferrer">iso.org/standard/75839.html ↗</a></li>
+                    <li><strong>Directum RX:</strong> Интеллектуальная система управления цифровыми процессами и документами — <a href="https://www.directum.ru/" target="_blank" rel="noopener noreferrer">directum.ru ↗</a></li>
+                    <li><strong>Контур.Диадок:</strong> Справочник форматов и регламентов юридически значимого ЭДО — <a href="https://www.diadoc.ru/docs" target="_blank" rel="noopener noreferrer">diadoc.ru/docs ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="navigate('sec3')">← Назад: Раздел 03</button>
+                <button class="btn btn-primary" onclick="navigate('referat')">Перейти к реферату (Метод Хаффмана) →</button>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА: КРАТКОЕ СОДЕРЖАНИЕ РЕФЕРАТА ==================== -->
+        <section id="view-referat" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Краткое содержание реферата</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag tag-rose">Краткое содержание реферата</span>
+                <h1>Метод Хаффмана: построение оптимального двоичного кода</h1>
+                <p class="subtitle">Теоретические основы, алгоритм восходящего построения бинарного дерева, доказательство оптимальности префиксного кода, расчет практического примера и оценка сложности.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <span class="tag">Назначение</span>
+                        <h3>Принцип минимизации длины</h3>
+                        <p>Сокращение средней длины кодового слова за счет вероятностей появления символов: частым символам назначаются короткие коды, редким — длинные.</p>
+                        <ul>
+                            <li><strong>Свойство префиксности:</strong> ни одно кодовое слово не является началом другого, что обеспечивает однозначное декодирование без разделителей.</li>
+                            <li><strong>Энтропийное сжатие данных без потерь:</strong> точное восстановление исходного сообщения.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="tag tag-fuchsia">Алгоритм</span>
+                        <h3>Построение дерева снизу вверх</h3>
+                        <p>Итеративное жадное объединение двух узлов с минимальными весами (вероятностями) до образования единого корневого узла.</p>
+                        <ul>
+                            <li>Код формируется метками ребер (<code>0</code> и <code>1</code>) при спуске от корня к соответствующему листу.</li>
+                            <li>Вычислительная сложность при использовании двоичной кучи (приоритетной очереди): <strong>O(n log n)</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="tag tag-coral">Расчет</span>
+                        <h3>Практический пример эффективности</h3>
+                        <p>Алфавит из 4 символов (A, B, C, D) с вероятностями <strong>0.4, 0.3, 0.2 и 0.1</strong>.</p>
+                        <ul>
+                            <li><strong>Равномерный код:</strong> 2.0 бит/символ (00, 01, 10, 11).</li>
+                            <li><strong>Код Хаффмана:</strong> A → <code>0</code> (1 бит), B → <code>10</code> (2 бита), C → <code>110</code> (3 бита), D → <code>111</code> (3 бита).</li>
+                            <li>Средняя длина: 0.4×1 + 0.3×2 + 0.2×3 + 0.1×3 = <strong>1.9 бит/символ (выигрыш 5%)</strong>.</li>
+                            <li>Гарантия оптимальности в классе однозначно декодируемых кодов.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="tag tag-rose">Обоснование</span>
+                        <h3>Оптимальность и ограничения</h3>
+                        <p>Индуктивное сведение задачи (лемма Хаффмана): два наименее вероятных символа лежат на максимальной глубине дерева как соседние листья (братья).</p>
+                        <ul>
+                            <li>Зависимость эффективности от точности статистической модели алфавита.</li>
+                            <li>Накладные расходы на передачу или хранение таблицы кодов (дерева) на малых объемах данных.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="navigate('home')">← На Главную</button>
+                <button class="btn btn-primary" onclick="navigate('sources')">Список использованных источников (7) →</button>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА: СПИСОК ИСТОЧНИКОВ ==================== -->
+        <section id="view-sources" class="page-view">
+            <div class="breadcrumb">
+                <button onclick="navigate('home')">← Главная</button>
+                <span>/</span>
+                <span>Список использованных источников</span>
+            </div>
+
+            <div class="hero-box">
+                <span class="tag tag-fuchsia">Библиография и инструменты</span>
+                <h1>Список использованных источников</h1>
+                <p class="subtitle">7 первоисточников: научные публикации MDPI Entropy, IET Image Processing, материалы Кембриджского университета, DeepSeek и средства перевода.</p>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 1 • Entropy (2024)</div>
+                    <div class="source-title">Congero S., Zeger K. A Characterization of Optimal Prefix Codes // Entropy. – 2024. – Vol. 26, No. 12. – Article 1000.</div>
+                    <div class="source-note">DOI: 10.3390/e26121000 (дата обращения: 28.11.2026).</div>
+                </div>
+                <a href="https://doi.org/10.3390/e26121000" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 2 • Средства перевода</div>
+                    <div class="source-title">В написании использовался переводчик.</div>
+                    <div class="source-note">Лингвистическая обработка и адаптация англоязычных научных материалов.</div>
+                </div>
+                <a href="https://translate.yandex.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Переводчик ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 3 • Генеративный ИИ</div>
+                    <div class="source-title">Часть реферата (40%) было написано с помощью DEEPSEEK.</div>
+                    <div class="source-note">Нейросетевой инструмент для структурирования и подготовки теоретических разделов.</div>
+                </div>
+                <a href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">DeepSeek ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 4 • Entropy (2022)</div>
+                    <div class="source-title">Tu K., Puchala D. Variable-to-Variable Huffman Coding: Optimal and Greedy Approaches // Entropy. – 2022. – Vol. 24, No. 10. – Article 1447.</div>
+                    <div class="source-note">DOI: 10.3390/e24101447 (дата обращения: 28.11.2026).</div>
+                </div>
+                <a href="https://doi.org/10.3390/e24101447" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 5 • IET Image Processing (2021)</div>
+                    <div class="source-title">Thakur V. S., Thakur K., Gupta S. An improved symbol reduction technique based Huffman coder for efficient entropy coding in the transform coders // IET Image Processing. – 2021. – Vol. 15, Issue 4. – P. 1008–1022.</div>
+                    <div class="source-note">DOI: 10.1049/ipr2.12081.</div>
+                </div>
+                <a href="https://doi.org/10.1049/ipr2.12081" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 6 • University of Cambridge (2021)</div>
+                    <div class="source-title">Stajano F. Algorithms: Computer Science Tripos – Part IA. – Revised 2021 edition. – University of Cambridge, 2021. – Раздел 3.2.2 «Huffman codes».</div>
+                    <div class="source-note">URL: https://www.cl.cam.ac.uk/teaching/2021/Algorithms/2020-2021-stajano-algs-handout.pdf (дата обращения: 28.11.2026).</div>
+                </div>
+                <a href="https://www.cl.cam.ac.uk/teaching/2021/Algorithms/2020-2021-stajano-algs-handout.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">PDF (Кембридж) ↗</a>
+            </div>
+
+            <div class="source-card">
+                <div class="source-info">
+                    <div class="source-meta">Источник 7 • Вспомогательные материалы</div>
+                    <div class="source-title">Использовались пиратские переводы.</div>
+                    <div class="source-note">Неофициальные переводы специальной литературы по теории информации и алгоритмам сжатия.</div>
+                </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 1.5rem;">
+                <button class="btn btn-secondary" onclick="navigate('home')">← Вернуться на Главную</button>
+                <button class="btn btn-primary" onclick="navigate('referat')">К выжимке реферата →</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Учебный сайт-портфолио и реферат подготовлены студентом гр. <strong>ДКМ-261 Кульбицким В.А.</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        function navigate(pageId) {
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            const target = document.getElementById('view-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById('nav-' + pageId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            const mobileSelect = document.getElementById('mobile-nav');
+            if (mobileSelect) {
+                mobileSelect.value = pageId;
+            }
+
+            if (history.replaceState) {
+                history.replaceState(null, '', '#' + pageId);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById('view-' + hash)) {
+                navigate(hash);
+            }
+        });
+    </script>
+</body>
+</html>
